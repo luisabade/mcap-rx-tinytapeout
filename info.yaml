@@ -1,56 +1,38 @@
-# Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
-
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
-
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
-
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  title: "M-CAP digital receiver with UART"
+  author: "Luis Rodrigues"
+  discord: ""
+  description: "Digital 4-QAM M-CAP frame receiver with parallel and UART output"
+  language: "Verilog"
+  clock_hz: 14400000
+  tiles: "1x1"
+  top_module: "tt_um_mcap_rx_uart"
   source_files:
-    - "project.v"
-
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+    - "tt_um_mcap_rx.v"
+    - "tt_um_mcap_rx_uart.v"
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
+  ui[0]: "I comparator input"
+  ui[1]: "Q comparator input"
+  ui[2]: "Invert I"
+  ui[3]: "Invert Q"
   ui[4]: ""
   ui[5]: ""
   ui[6]: ""
   ui[7]: ""
-
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
-
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
-
-# Do not change!
+  uo[0]: "Byte bit 0"
+  uo[1]: "Byte bit 1"
+  uo[2]: "Byte bit 2"
+  uo[3]: "Byte bit 3"
+  uo[4]: "Byte bit 4"
+  uo[5]: "Byte bit 5"
+  uo[6]: "Byte bit 6"
+  uo[7]: "Byte bit 7"
+  uio[0]: "Byte toggle"
+  uio[1]: "Frame start toggle"
+  uio[2]: "Frame active"
+  uio[3]: "Rotation bit 0"
+  uio[4]: "Rotation bit 1"
+  uio[5]: "Frame done toggle"
+  uio[6]: "UART TX 115200 8N1"
+  uio[7]: "UART overrun"
 yaml_version: 6
